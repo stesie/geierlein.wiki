@@ -1,0 +1,33 @@
+Geierlein may be used right on the command line using Node.js.  To use it the Node.js packages _iconv_ and _optimist_ need to be installed, which are not part of the Geierlein distribution.
+
+In order to do so, simply type
+
+<pre>
+    npm install .
+</pre>
+
+As soon the Node.js environment is set up properly, you can run the geierlein binary like so:
+
+In order to send a tax return in test-mode, type
+
+<pre>
+    bin/geierlein -t -f doc/examples/ustva
+</pre>
+
+In order to not flag the transmission as test case just leave away the _-t_ flag (be careful, there are no further safety questions):
+
+<pre>
+    bin/geierlein -f doc/examples/ustva
+</pre>
+
+The transmission protocol is simply output to standard output.  Hence in order to save the protocol (which you really always want to do), redirect the output:
+
+<pre>
+    bin/geierlein -f doc/examples/ustva > proto/2012-04.xml
+</pre>
+
+The document is a XML document absolutely referencing a stylesheet converting it to XHTML and should be printable with pretty much any modern browser.  Besides that you might want to use tools like _xsltproc_ to immediately do the XML to XHTML processing and store that instead.
+
+Google Chrome has a pretty much restrictive security model with regard to the file protocol (which is used to access local files).  It prohibits access to files (i.e. the stylesheet) if it's located in a different folder then the XML file.  Start Chrome with the @--alow-file-access-from-files@ flag to allow so anyhow.
+
+The command line application is capable of processing files stored with the XUL application.  This is you can initially create a return using the XUL application, store it to disk, then periodically update this file using whatever text-processing tool and transmit from the command line.
