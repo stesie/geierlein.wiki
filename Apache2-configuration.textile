@@ -1,0 +1,50 @@
+Geierlein's HTML5 & JavaScript can be served right off any HTTP server.  You simply have to proxy any access 
+to the Elster servers as those would be blocked by the browser's XSS protection otherwise.
+
+Geierlein accounts for that by not trying to directly access the servers.  Instead the POST request is directed to @proxy/Elster2/EMS/ElsterAnmeldung@.
+
+To provide a Geierlein installation on @http://localhost:4080/@ using Apache2, start by simply unzipping the Geierlein archive in /var/www, then
+
+* make Apache2 listen on port 4080 by adding the following line to the end of @/etc/apache2/ports.conf@:
+
+<pre>
+Listen 4080
+</pre>
+
+* enable http-based loadbalancing proxy-modules (*proxy*, *proxy_http* and *proxy_balancer*) by entering the following commands in your favourite shell
+
+<pre>
+a2enmod proxy_http
+a2enmod proxy_balancer
+</pre>
+
+* store the following as @/etc/apache2/conf.d/geierlein.conf@:
+
+<pre>
+<VirtualHost *:4080>
+	ServerAdmin webmaster@localhost
+	DocumentRoot /var/www/geierlein/chrome/content
+
+	<Directory />
+		Options FollowSymLinks
+		AllowOverride None
+	</Directory>
+
+	<Directory /var/www/geierlein/chrome/content>
+		Options Indexes
+		AllowOverride None
+		Order deny,allow
+		allow from 127.0.0.1
+	</Directory>
+
+	<Proxy balancer://elsterhosts>
+		BalancerMember http://80.146.179.2:80
+		BalancerMember http://80.146.179.3:80
+		BalancerMember http://193.109.238.58:80
+		BalancerMember http://193.109.238.59:80
+	</Proxy>
+	ProxyPass /proxy balancer://elsterhosts
+</VirtualHost>
+</pre>
+
+* restart Apache2
