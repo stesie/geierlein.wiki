@@ -7,10 +7,10 @@ To provide a Geierlein installation on @http://localhost:4080/@ using Nginx, sim
 
 <pre>
 upstream elster-clearing-hosts {
-        server 80.146.179.2;
-        server 80.146.179.3;
-        server 193.109.238.58;
-        server 193.109.238.59;
+        server 62.157.211.58; 
+        server 62.157.211.59; 
+        server 193.109.238.26; 
+        server 193.109.238.27; 
 }
 
 server {
