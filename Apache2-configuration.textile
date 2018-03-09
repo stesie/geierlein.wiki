@@ -38,10 +38,10 @@ a2enmod proxy_balancer
 	</Directory>
 
 	<Proxy balancer://elsterhosts>
-                BalancerMember http://62.157.211.58:80 
-                BalancerMember http://62.157.211.59:80 
-                BalancerMember http://193.109.238.26:80 
-                BalancerMember http://193.109.238.27:80 
+                BalancerMember http://datenannahme1.elster.de:80
+                BalancerMember http://datenannahme2.elster.de:80
+                BalancerMember http://datenannahme3.elster.de:80
+                BalancerMember http://datenannahme4.elster.de:80
 	</Proxy>
 	ProxyPass /proxy balancer://elsterhosts
 </VirtualHost>
