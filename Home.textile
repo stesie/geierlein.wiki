@@ -9,6 +9,5 @@ h2. Supported Interfaces
 * [[XUL Desktop Application]]
 * [[Node.js Command Line Interface]]
 * Web Application using reverse proxy
-** Geierlein can be hosted on any web server like Nginx or Apache.  However the server has to proxy access to the fiscal authority's server to circumvent browser's XSS protection.  Your data is encrypted on client-side no matter what, that is your sensitive data is in no case sent in any way not solely decryptable by the fiscal authorities.
+** Geierlein can be hosted on any web server that supports proxying with TLS client certificates like Nginx.  The proxy access to the fiscal authority's server is needed because of the browser's XSS protection.  Your data is encrypted on client-side no matter what, that is your sensitive data is in no case sent in any way not solely decryptable by the fiscal authorities.
 ** [[Nginx Configuration]]
-** [[Apache2 Configuration]]
