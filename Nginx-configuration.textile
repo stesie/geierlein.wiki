@@ -7,10 +7,10 @@ To provide a Geierlein installation on @http://localhost:4080/@ using Nginx, sim
 
 <pre>
 upstream elster-clearing-hosts {
-        server 62.157.211.58; 
-        server 62.157.211.59; 
-        server 193.109.238.26; 
-        server 193.109.238.27; 
+        server datenannahme1.elster.de:443;
+        server datenannahme2.elster.de:443;
+        server datenannahme3.elster.de:443;
+        server datenannahme4.elster.de:443;
 }
 
 server {
@@ -26,6 +26,10 @@ server {
                 rewrite ^/proxy(/.*) $1 break;
                 proxy_pass http://elster-clearing-hosts;
                 proxy_set_header Host '';
+                proxy_ssl_certificate /etc/nginx/ssl/ssl-clientcert.pem;
+                proxy_ssl_certificate_key /etc/nginx/ssl/ssl-clientcert.key;
         }
 }
 </pre>
+
+Also make sure to provide both `ssl-clientcert.*` files.  [You can download those here](https://github.com/stesie/geierlein/tree/master/extra/clientcert).
