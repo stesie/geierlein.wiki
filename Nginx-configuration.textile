@@ -32,4 +32,4 @@ server {
 }
 </pre>
 
-Also make sure to provide both `ssl-clientcert.*` files.  [You can download those here](https://github.com/stesie/geierlein/tree/master/extra/clientcert).
+Also make sure to provide both `ssl-clientcert.*` files.  "You can download those here":https://github.com/stesie/geierlein/tree/master/extra/clientcert.
