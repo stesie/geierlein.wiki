@@ -24,7 +24,7 @@ server {
 
         location /proxy/ {
                 rewrite ^/proxy(/.*) $1 break;
-                proxy_pass http://elster-clearing-hosts;
+                proxy_pass https://elster-clearing-hosts;
                 proxy_set_header Host '';
                 proxy_ssl_certificate /etc/nginx/ssl/ssl-clientcert.pem;
                 proxy_ssl_certificate_key /etc/nginx/ssl/ssl-clientcert.key;
