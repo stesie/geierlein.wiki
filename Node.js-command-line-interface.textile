@@ -28,6 +28,16 @@ The transmission protocol is simply output to standard output.  Hence in order t
 
 The document is a XML document absolutely referencing a stylesheet converting it to XHTML and should be printable with pretty much any modern browser.  Besides that you might want to use tools like _xsltproc_ to immediately do the XML to XHTML processing and store that instead.
 
+<pre>
+    xsltproc chrome/content/xsl/ustva.xsl proto/2012-04.xml > proto/2012-04.html
+</pre>
+
 Google Chrome has a pretty much restrictive security model with regard to the file protocol (which is used to access local files).  It prohibits access to files (i.e. the stylesheet) if it's located in a different folder then the XML file.  Start Chrome with the @--allow-file-access-from-files@ flag to allow so anyhow.
+
+If you want to generate a PDF for printing from the command line, you can use "WeasyPrint":https://github.com/Kozea/WeasyPrint: 
+
+<pre>
+    weasyprint -f pdf proto/2012-04.html proto/2012-04.pdf
+</pre>
 
 The command line application is capable of processing files stored with the XUL application.  This is you can initially create a return using the XUL application, store it to disk, then periodically update this file using whatever text-processing tool and transmit from the command line.
